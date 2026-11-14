@@ -1,14 +1,14 @@
 {
-  "latestCode": 140,
-  "latestName": "3.124",
-  "baseCode": 139,
-  "patchUrl": "https://raw.githubusercontent.com/shinra420070186-crypto/party-games-updates/main/patches/v139-to-v140.patch",
-  "patchMirrorUrl": "https://github.com/shinra420070186-crypto/party-games-updates/releases/download/v3.124/v139-to-v140.patch",
-  "patchSize": 1112031,
-  "patchSha256": "5a967ce24b52e6ca076d417bb4f90043ca2f833de7a8e21386466a4e47d18f5d",
-  "apkUrl": "https://github.com/shinra420070186-crypto/party-games-updates/releases/download/v3.124/Party-Games-v3.124.apk",
-  "fullApkUrl": "https://github.com/shinra420070186-crypto/party-games-updates/releases/download/v3.124/Party-Games-v3.124.apk",
-  "apkSize": 45289693,
-  "apkSha256": "ccf0d02b7ddf8a6cd2de3f176b10e9ff5a386bae4cb35797f66d6034ca67bc4d",
-  "notes": "The reveal card's glass is now live \u2014 it reflects the street behind it as the card moves. Tapping a game in Your Games now opens it without the logo flight (the hero still flies)."
+  "latestCode": 141,
+  "latestName": "3.125",
+  "baseCode": 140,
+  "patchUrl": "https://raw.githubusercontent.com/shinra420070186-crypto/party-games-updates/main/patches/v140-to-v141.patch",
+  "patchMirrorUrl": "https://github.com/shinra420070186-crypto/party-games-updates/releases/download/v3.125/v140-to-v141.patch",
+  "patchSize": 1108546,
+  "patchSha256": "6135a6299b9ebc2bf9aa93ab7d677c330a266ae56d672d3d695bad3e4b966393",
+  "apkUrl": "https://github.com/shinra420070186-crypto/party-games-updates/releases/download/v3.125/Party-Games-v3.125.apk",
+  "fullApkUrl": "https://github.com/shinra420070186-crypto/party-games-updates/releases/download/v3.125/Party-Games-v3.125.apk",
+  "apkSize": 45285597,
+  "apkSha256": "4a55660ebf3a9775b916eb8a619501aedbbba3a46a8e5e0cbf40d7b68e62b85f",
+  "notes": "The reveal flip card now stays in one place \u2014 no more rising after you hold and release, and the flip is smooth again (the live glass re-bake that made it lag is gone). On the home screen, the auto-scroll timer now starts right away after a manual swipe."
 }
