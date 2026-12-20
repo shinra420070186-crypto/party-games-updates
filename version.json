@@ -1,14 +1,14 @@
 {
-  "latestCode": 141,
-  "latestName": "3.125",
-  "baseCode": 140,
-  "patchUrl": "https://raw.githubusercontent.com/shinra420070186-crypto/party-games-updates/main/patches/v140-to-v141.patch",
-  "patchMirrorUrl": "https://github.com/shinra420070186-crypto/party-games-updates/releases/download/v3.125/v140-to-v141.patch",
-  "patchSize": 1108546,
-  "patchSha256": "6135a6299b9ebc2bf9aa93ab7d677c330a266ae56d672d3d695bad3e4b966393",
-  "apkUrl": "https://github.com/shinra420070186-crypto/party-games-updates/releases/download/v3.125/Party-Games-v3.125.apk",
-  "fullApkUrl": "https://github.com/shinra420070186-crypto/party-games-updates/releases/download/v3.125/Party-Games-v3.125.apk",
-  "apkSize": 45285597,
-  "apkSha256": "4a55660ebf3a9775b916eb8a619501aedbbba3a46a8e5e0cbf40d7b68e62b85f",
-  "notes": "The reveal flip card now stays in one place \u2014 no more rising after you hold and release, and the flip is smooth again (the live glass re-bake that made it lag is gone). On the home screen, the auto-scroll timer now starts right away after a manual swipe."
+  "latestCode": 142,
+  "latestName": "3.126",
+  "baseCode": 141,
+  "patchUrl": "https://raw.githubusercontent.com/shinra420070186-crypto/party-games-updates/main/patches/v141-to-v142.patch",
+  "patchMirrorUrl": "https://github.com/shinra420070186-crypto/party-games-updates/releases/download/v3.126/v141-to-v142.patch",
+  "patchSize": 1101877,
+  "patchSha256": "3819f4773b8396f95f9dc378a76674e99ebb639fa6bcc31e2137c68df8d730f6",
+  "apkUrl": "https://github.com/shinra420070186-crypto/party-games-updates/releases/download/v3.126/Party-Games-v3.126.apk",
+  "fullApkUrl": "https://github.com/shinra420070186-crypto/party-games-updates/releases/download/v3.126/Party-Games-v3.126.apk",
+  "apkSize": 45289693,
+  "apkSha256": "7731792b7faf7bf644f103ea4327c9d9b531419d4ee80e52926cc73d6fb8562a",
+  "notes": "Home screen refresh, copied from your reference image: deep navy background, gold PASS & PLAY tag, glossy silver Try now, light frosted search/profile tile, and a glossy violet UPDATE button. Games unchanged."
 }
