@@ -1,14 +1,14 @@
 {
-  "latestCode": 143,
-  "latestName": "3.127",
-  "baseCode": 142,
-  "patchUrl": "https://raw.githubusercontent.com/shinra420070186-crypto/party-games-updates/main/patches/v142-to-v143.patch",
-  "patchMirrorUrl": "https://github.com/shinra420070186-crypto/party-games-updates/releases/download/v3.127/v142-to-v143.patch",
-  "patchSize": 1108808,
-  "patchSha256": "a0abd01b614fb3aad959ea4efe7b5f35d8e37d6c317419076884ba595d030d14",
-  "apkUrl": "https://github.com/shinra420070186-crypto/party-games-updates/releases/download/v3.127/Party-Games-v3.127.apk",
-  "fullApkUrl": "https://github.com/shinra420070186-crypto/party-games-updates/releases/download/v3.127/Party-Games-v3.127.apk",
+  "latestCode": 144,
+  "latestName": "3.128",
+  "baseCode": 143,
+  "patchUrl": "https://raw.githubusercontent.com/shinra420070186-crypto/party-games-updates/main/patches/v143-to-v144.patch",
+  "patchMirrorUrl": "https://github.com/shinra420070186-crypto/party-games-updates/releases/download/v3.128/v143-to-v144.patch",
+  "patchSize": 1078062,
+  "patchSha256": "f08d30d84b681b0bb4366da6fb9e6545a78946753be59ff6449d2feacc4734a0",
+  "apkUrl": "https://github.com/shinra420070186-crypto/party-games-updates/releases/download/v3.128/Party-Games-v3.128.apk",
+  "fullApkUrl": "https://github.com/shinra420070186-crypto/party-games-updates/releases/download/v3.128/Party-Games-v3.128.apk",
   "apkSize": 45289693,
-  "apkSha256": "52cd65e71eac5c36c91706696ef72893e6742ea8f361d5278585f8200bdc5617",
-  "notes": "Home buttons now shine like your reference image: glossy Try now, deep violet UPDATE and the search/profile tile, each with a soft glow. Games and icon unchanged."
+  "apkSha256": "7206cd05f5af1e60071236c40c7a135ae7c59bc6bd13f375f8e5f74636d3d479",
+  "notes": "Softer, smoothly fading glow on Try now, UPDATE and the profile tile, and the profile tile frost is doubled - much lighter milky glass. Games and icon unchanged."
 }
