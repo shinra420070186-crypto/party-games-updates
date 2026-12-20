@@ -1,14 +1,14 @@
 {
-  "latestCode": 145,
-  "latestName": "3.129",
-  "baseCode": 144,
-  "patchUrl": "https://raw.githubusercontent.com/shinra420070186-crypto/party-games-updates/main/patches/v144-to-v145.patch",
-  "patchMirrorUrl": "https://github.com/shinra420070186-crypto/party-games-updates/releases/download/v3.129/v144-to-v145.patch",
-  "patchSize": 1010280,
-  "patchSha256": "1001ece7a4f800648d19199e8d8bb7ef112a22e6d647d5bf45abfa12cb2f9b92",
-  "apkUrl": "https://github.com/shinra420070186-crypto/party-games-updates/releases/download/v3.129/Party-Games-v3.129.apk",
-  "fullApkUrl": "https://github.com/shinra420070186-crypto/party-games-updates/releases/download/v3.129/Party-Games-v3.129.apk",
+  "latestCode": 146,
+  "latestName": "3.130",
+  "baseCode": 145,
+  "patchUrl": "https://raw.githubusercontent.com/shinra420070186-crypto/party-games-updates/main/patches/v145-to-v146.patch",
+  "patchMirrorUrl": "https://github.com/shinra420070186-crypto/party-games-updates/releases/download/v3.130/v145-to-v146.patch",
+  "patchSize": 1059871,
+  "patchSha256": "d4f36389e11df1f283561b0b4ddfb1008ccf997fcbdfe5a93b7c68cf3d990add",
+  "apkUrl": "https://github.com/shinra420070186-crypto/party-games-updates/releases/download/v3.130/Party-Games-v3.130.apk",
+  "fullApkUrl": "https://github.com/shinra420070186-crypto/party-games-updates/releases/download/v3.130/Party-Games-v3.130.apk",
   "apkSize": 45289693,
-  "apkSha256": "10a1a49b2ffc9e5dd5b2c87b5d8c8bf7bd25cf718a7f72c3c4e5e748814a037b",
-  "notes": "Profile tile back to dark smoky frost like the reference, with the blur doubled. Games, glow and icon unchanged."
+  "apkSha256": "3342a5c52cdd2ecad509e6950d27215326138eb1aa796daa9ccf97efbb565a13",
+  "notes": "Profile tile blur increased again, dark smoky frost unchanged. Games, glow and icon unchanged."
 }
