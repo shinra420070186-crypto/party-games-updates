@@ -1,14 +1,14 @@
 {
-  "latestCode": 147,
-  "latestName": "3.131",
-  "baseCode": 146,
-  "patchUrl": "https://raw.githubusercontent.com/shinra420070186-crypto/party-games-updates/main/patches/v146-to-v147.patch",
-  "patchMirrorUrl": "https://github.com/shinra420070186-crypto/party-games-updates/releases/download/v3.131/v146-to-v147.patch",
-  "patchSize": 1132111,
-  "patchSha256": "963ab16e95db7d7b9d85f344df7e9320427d589cc2cfc0113446da17c342df57",
-  "apkUrl": "https://github.com/shinra420070186-crypto/party-games-updates/releases/download/v3.131/Party-Games-v3.131.apk",
-  "fullApkUrl": "https://github.com/shinra420070186-crypto/party-games-updates/releases/download/v3.131/Party-Games-v3.131.apk",
+  "latestCode": 148,
+  "latestName": "3.132",
+  "baseCode": 147,
+  "patchUrl": "https://raw.githubusercontent.com/shinra420070186-crypto/party-games-updates/main/patches/v147-to-v148.patch",
+  "patchMirrorUrl": "https://github.com/shinra420070186-crypto/party-games-updates/releases/download/v3.132/v147-to-v148.patch",
+  "patchSize": 1102320,
+  "patchSha256": "b6deb1a5a05149953897779b3b33faad47cef3e7ecbb3013c7711b8ac36f504a",
+  "apkUrl": "https://github.com/shinra420070186-crypto/party-games-updates/releases/download/v3.132/Party-Games-v3.132.apk",
+  "fullApkUrl": "https://github.com/shinra420070186-crypto/party-games-updates/releases/download/v3.132/Party-Games-v3.132.apk",
   "apkSize": 45310173,
-  "apkSha256": "7b1e8a2c7558750835ec0c88358630f9fdd5312d89811ea8ed2158d50501d5a9",
-  "notes": "Code arranged for easier future updates. No gameplay or design changes."
+  "apkSha256": "049a84fb46453d1025c4a083dd995a09dfe0e63839861c51fa71ea11f9551c71",
+  "notes": "Engine and multiplayer reliability fixes, no-repeat word/hint selection, and reduced background image decoding. Existing saved profiles, settings and design preserved."
 }
