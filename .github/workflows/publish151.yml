@@ -1,12 +1,12 @@
-name: Publish verified Party Games 150
+name: Publish verified Party Games 151
 on:
   push:
-    branches: [codex-150-release-staging]
+    branches: [codex-151-release-staging]
     paths: [READY]
 permissions:
   contents: write
 concurrency:
-  group: party-games-150-release
+  group: party-games-151-release
   cancel-in-progress: false
 jobs:
   publish:
@@ -19,17 +19,17 @@ jobs:
         run: |
           set -euo pipefail
           test "$GITHUB_REPOSITORY" = shinra420070186-crypto/party-games-updates
-          test "$(cat READY)" = 150
+          test "$(cat READY)" = 151
           dir="$RUNNER_TEMP/trk-release"
           mkdir -p "$dir"
-          cat v149-to-v150.patch/part-* > "$dir/v149-to-v150.patch"
-          curl --retry 3 -fsSL 'https://github.com/shinra420070186-crypto/party-games-updates/releases/download/v3.133/Party-Games-v3.133.apk' -o "$dir/base149.apk"
-          echo "5598c788fed2a67bbc10a16e6d6bd49bc3312aa2a8d54ad5405edf4e614f49b4  $dir/base149.apk" | sha256sum -c -
+          cat v150-to-v151.patch/part-* > "$dir/v150-to-v151.patch"
+          curl --retry 3 -fsSL 'https://github.com/shinra420070186-crypto/party-games-updates/releases/download/v3.134/Party-Games-v3.134.apk' -o "$dir/base150.apk"
+          echo "180dd5f2bcea5cbeb3343f8d799efd4fa05b2ef02bbc5dad9497dcfa21161a38  $dir/base150.apk" | sha256sum -c -
           python3 -m pip install bsdiff4==1.4.4
           python3 - "$dir" <<'PY'
           import pathlib,sys,bsdiff4
           d=pathlib.Path(sys.argv[1])
-          bsdiff4.file_patch(str(d/'base149.apk'),str(d/'Party-Games-v3.134.apk'),str(d/'v149-to-v150.patch'))
+          bsdiff4.file_patch(str(d/'base150.apk'),str(d/'Party-Games-v3.135.apk'),str(d/'v150-to-v151.patch'))
           PY
           cp candidate-version.json "$dir/version.json"
           git fetch origin main
@@ -37,13 +37,13 @@ jobs:
           python3 - "$dir" "$RUNNER_TEMP/previous.json" <<'PY'
           import hashlib,json,pathlib,sys
           d=pathlib.Path(sys.argv[1]); m=json.loads((d/'version.json').read_text()); old=json.loads(pathlib.Path(sys.argv[2]).read_text())
-          assert m['latestCode']==150 and m['baseCode']==149 and m['latestName']=='3.134'
-          assert hashlib.sha256((d/'version.json').read_bytes()).hexdigest()=='33ae38aba735d8da33c32c84679c63aa22bcaeb6a5a5ea64b438a99e15bdc7bf'
-          assert m['apkSha256']=='180dd5f2bcea5cbeb3343f8d799efd4fa05b2ef02bbc5dad9497dcfa21161a38' and m['patchSha256']=='89edacdd0e79aaf0ba6a4c8baa7aa726d91d1d7f2ff09018f51a7938e62f3073'
-          assert old['latestCode']==149 and old['apkSha256']=='5598c788fed2a67bbc10a16e6d6bd49bc3312aa2a8d54ad5405edf4e614f49b4'
-          release='https://github.com/shinra420070186-crypto/party-games-updates/releases/download/v3.134/'
+          assert m['latestCode']==151 and m['baseCode']==150 and m['latestName']=='3.135'
+          assert hashlib.sha256((d/'version.json').read_bytes()).hexdigest()=='9885b6d2a8aa9e877d4d4a9248028c1b5e975f43eaed1cb807d1ab40615aaf02'
+          assert m['apkSha256']=='6e2505559de6f1cce3dea713787e6470987e0259390714b1333be32a3d61e7c0' and m['patchSha256']=='9c72579200b162f87afe2c00ee64956e622f7b60db4e6a0631883dcf0d897079'
+          assert old['latestCode']==150 and old['apkSha256']=='180dd5f2bcea5cbeb3343f8d799efd4fa05b2ef02bbc5dad9497dcfa21161a38'
+          release='https://github.com/shinra420070186-crypto/party-games-updates/releases/download/v3.135/'
           raw='https://raw.githubusercontent.com/shinra420070186-crypto/party-games-updates/main/patches/'
-          apk=d/'Party-Games-v3.134.apk'; patch=d/'v149-to-v150.patch'
+          apk=d/'Party-Games-v3.135.apk'; patch=d/'v150-to-v151.patch'
           assert m['patchUrl']==raw+patch.name and m['patchMirrorUrl']==release+patch.name
           assert m['fullApkUrl']==m['apkUrl']==release+apk.name
           for f,h,n,magic in [(apk,m['apkSha256'],m['apkSize'],b'PK\x03\x04'),(patch,m['patchSha256'],m['patchSize'],b'BSDIFF40')]:
@@ -58,17 +58,17 @@ jobs:
         run: |
           set -euo pipefail
           dir="$RUNNER_TEMP/trk-release"
-          if gh release view v3.134 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            echo 'A v3.134 release already exists; validate, do not overwrite.'
+          if gh release view v3.135 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo 'A v3.135 release already exists; validate, do not overwrite.'
           else
-            gh release create v3.134 "$dir/Party-Games-v3.134.apk" "$dir/v149-to-v150.patch" --repo "$GITHUB_REPOSITORY" --target main --title 'Party Games 3.134' --notes 'Ready lobby, Mafia public timeline, room modes, Imposter voting countdown, rematch and cross-game party scoreboard. Existing profiles and settings preserved.' --draft
+            gh release create v3.135 "$dir/Party-Games-v3.135.apk" "$dir/v150-to-v151.patch" --repo "$GITHUB_REPOSITORY" --target main --title 'Party Games 3.135' --notes 'Online room codes over the internet, private cards, automatic reconnect, same-code game switching and local Wi-Fi fallback. Existing profiles and settings preserved.' --draft
           fi
           mkdir -p "$RUNNER_TEMP/upload-check"
-          gh release download v3.134 --repo "$GITHUB_REPOSITORY" --dir "$RUNNER_TEMP/upload-check" --pattern 'Party-Games-v3.134.apk' --pattern 'v149-to-v150.patch'
-          cmp "$dir/Party-Games-v3.134.apk" "$RUNNER_TEMP/upload-check/Party-Games-v3.134.apk"
-          cmp "$dir/v149-to-v150.patch" "$RUNNER_TEMP/upload-check/v149-to-v150.patch"
-          gh release edit v3.134 --repo "$GITHUB_REPOSITORY" --draft=false
-      - name: Publish raw patch while leaving v149 manifest unchanged
+          gh release download v3.135 --repo "$GITHUB_REPOSITORY" --dir "$RUNNER_TEMP/upload-check" --pattern 'Party-Games-v3.135.apk' --pattern 'v150-to-v151.patch'
+          cmp "$dir/Party-Games-v3.135.apk" "$RUNNER_TEMP/upload-check/Party-Games-v3.135.apk"
+          cmp "$dir/v150-to-v151.patch" "$RUNNER_TEMP/upload-check/v150-to-v151.patch"
+          gh release edit v3.135 --repo "$GITHUB_REPOSITORY" --draft=false
+      - name: Publish raw patch while leaving v150 manifest unchanged
         shell: bash
         run: |
           set -euo pipefail
@@ -77,14 +77,14 @@ jobs:
           git fetch origin main
           git worktree add --detach "$RUNNER_TEMP/public-main" origin/main
           cd "$RUNNER_TEMP/public-main"
-          python3 -c 'import json; assert json.load(open("version.json"))["latestCode"]==149'
+          python3 -c 'import json; assert json.load(open("version.json"))["latestCode"]==150'
           mkdir -p patches
-          if [ -e patches/v149-to-v150.patch ]; then
-            cmp patches/v149-to-v150.patch "$RUNNER_TEMP/trk-release/v149-to-v150.patch"
+          if [ -e patches/v150-to-v151.patch ]; then
+            cmp patches/v150-to-v151.patch "$RUNNER_TEMP/trk-release/v150-to-v151.patch"
           else
-            cp "$RUNNER_TEMP/trk-release/v149-to-v150.patch" patches/
-            git add patches/v149-to-v150.patch
-            git commit -m 'Add verified v149 to v150 update patch'
+            cp "$RUNNER_TEMP/trk-release/v150-to-v151.patch" patches/
+            git add patches/v150-to-v151.patch
+            git commit -m 'Add verified v150 to v151 update patch'
             git push origin HEAD:refs/heads/main
           fi
       - name: Independently verify all public download links and hashes
@@ -114,11 +114,11 @@ jobs:
           set -euo pipefail
           cd "$RUNNER_TEMP/public-main"
           test "$(git rev-parse HEAD)" = "$(git ls-remote origin refs/heads/main | cut -f1)"
-          cmp patches/v149-to-v150.patch "$RUNNER_TEMP/trk-release/v149-to-v150.patch"
-          python3 -c 'import json; assert json.load(open("version.json"))["latestCode"]==149'
+          cmp patches/v150-to-v151.patch "$RUNNER_TEMP/trk-release/v150-to-v151.patch"
+          python3 -c 'import json; assert json.load(open("version.json"))["latestCode"]==150'
           cp "$RUNNER_TEMP/trk-release/version.json" version.json
           git add version.json
-          git commit -m 'Announce Party Games 3.134 after all download checks'
+          git commit -m 'Announce Party Games 3.135 after all download checks'
           git push origin HEAD:refs/heads/main
       - name: Verify live manifest anonymously
         shell: bash
@@ -131,3 +131,4 @@ jobs:
             sleep 10
           done
           exit 1
+

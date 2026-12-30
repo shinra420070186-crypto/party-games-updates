@@ -1,14 +1,14 @@
 {
-  "latestCode": 150,
-  "latestName": "3.134",
-  "baseCode": 149,
-  "patchUrl": "https://raw.githubusercontent.com/shinra420070186-crypto/party-games-updates/main/patches/v149-to-v150.patch",
-  "patchMirrorUrl": "https://github.com/shinra420070186-crypto/party-games-updates/releases/download/v3.134/v149-to-v150.patch",
-  "patchSize": 1183191,
-  "patchSha256": "89edacdd0e79aaf0ba6a4c8baa7aa726d91d1d7f2ff09018f51a7938e62f3073",
-  "apkUrl": "https://github.com/shinra420070186-crypto/party-games-updates/releases/download/v3.134/Party-Games-v3.134.apk",
-  "fullApkUrl": "https://github.com/shinra420070186-crypto/party-games-updates/releases/download/v3.134/Party-Games-v3.134.apk",
-  "apkSize": 45363421,
-  "apkSha256": "180dd5f2bcea5cbeb3343f8d799efd4fa05b2ef02bbc5dad9497dcfa21161a38",
-  "notes": "Ready lobby, public Mafia phase timeline, Classic/Quick/Custom room modes, Imposter voting countdown and rematch, and party scores across game switches. Existing profiles and settings preserved."
+  "latestCode": 151,
+  "latestName": "3.135",
+  "baseCode": 150,
+  "patchUrl": "https://raw.githubusercontent.com/shinra420070186-crypto/party-games-updates/main/patches/v150-to-v151.patch",
+  "patchMirrorUrl": "https://github.com/shinra420070186-crypto/party-games-updates/releases/download/v3.135/v150-to-v151.patch",
+  "patchSize": 1215615,
+  "patchSha256": "9c72579200b162f87afe2c00ee64956e622f7b60db4e6a0631883dcf0d897079",
+  "apkUrl": "https://github.com/shinra420070186-crypto/party-games-updates/releases/download/v3.135/Party-Games-v3.135.apk",
+  "fullApkUrl": "https://github.com/shinra420070186-crypto/party-games-updates/releases/download/v3.135/Party-Games-v3.135.apk",
+  "apkSize": 45396189,
+  "apkSha256": "6e2505559de6f1cce3dea713787e6470987e0259390714b1333be32a3d61e7c0",
+  "notes": "Online room codes: play over internet without hotspots, private role cards, automatic reconnect, same-code game switching and local Wi-Fi fallback. Existing profiles and settings preserved."
 }
