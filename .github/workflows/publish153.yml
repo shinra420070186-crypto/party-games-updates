@@ -1,0 +1,134 @@
+name: Publish verified Party Games 153
+on:
+  push:
+    branches: [codex-153-release-staging]
+    paths: [READY-153]
+permissions:
+  contents: write
+concurrency:
+  group: party-games-153-release
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble verified public release files
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = shinra420070186-crypto/party-games-updates
+          test "$(cat READY-153)" = 153
+          dir="$RUNNER_TEMP/trk-release"
+          mkdir -p "$dir"
+          cat v152-to-v153.patch/part-* > "$dir/v152-to-v153.patch"
+          curl --retry 3 -fsSL 'https://github.com/shinra420070186-crypto/party-games-updates/releases/download/v3.136/Party-Games-v3.136.apk' -o "$dir/base152.apk"
+          echo "79f3536ec8f9bab02ada811dbed97464302bd34bb68bc9f55647dfafeb1ad3da  $dir/base152.apk" | sha256sum -c -
+          python3 -m pip install bsdiff4==1.4.4
+          python3 - "$dir" <<'PY'
+          import pathlib,sys,bsdiff4
+          d=pathlib.Path(sys.argv[1])
+          bsdiff4.file_patch(str(d/'base152.apk'),str(d/'Party-Games-v3.137.apk'),str(d/'v152-to-v153.patch'))
+          PY
+          cp candidate-version.json "$dir/version.json"
+          git fetch origin main
+          git show origin/main:version.json > "$RUNNER_TEMP/previous.json"
+          python3 - "$dir" "$RUNNER_TEMP/previous.json" <<'PY'
+          import hashlib,json,pathlib,sys
+          d=pathlib.Path(sys.argv[1]); m=json.loads((d/'version.json').read_text()); old=json.loads(pathlib.Path(sys.argv[2]).read_text())
+          assert m['latestCode']==153 and m['baseCode']==152 and m['latestName']=='3.137'
+          assert hashlib.sha256((d/'version.json').read_bytes()).hexdigest()=='ff56f8189ac1d5a6409c1a3b85e3249b743e4a4e9a9c008a41aa713a2f854142'
+          assert m['apkSha256']=='7ea98ccb622decdcb307c35194b5bfda1772de78579a8b94d33d4088d108f5f3' and m['patchSha256']=='55134c5394c39dcc84ced25db0ec65405a52f0460786f7888e9c8490cfada1ab'
+          assert old['latestCode']==152 and old['apkSha256']=='79f3536ec8f9bab02ada811dbed97464302bd34bb68bc9f55647dfafeb1ad3da'
+          release='https://github.com/shinra420070186-crypto/party-games-updates/releases/download/v3.137/'
+          raw='https://raw.githubusercontent.com/shinra420070186-crypto/party-games-updates/main/patches/'
+          apk=d/'Party-Games-v3.137.apk'; patch=d/'v152-to-v153.patch'
+          assert m['patchUrl']==raw+patch.name and m['patchMirrorUrl']==release+patch.name
+          assert m['fullApkUrl']==m['apkUrl']==release+apk.name
+          for f,h,n,magic in [(apk,m['apkSha256'],m['apkSize'],b'PK\x03\x04'),(patch,m['patchSha256'],m['patchSize'],b'BSDIFF40')]:
+              data=f.read_bytes()
+              assert data.startswith(magic) and len(data)==n and hashlib.sha256(data).hexdigest()==h
+          print('Both staged release assets exactly match the verified signed candidate metadata.')
+          PY
+      - name: Create draft and verify asset uploads
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/trk-release"
+          if gh release view v3.137 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo 'A v3.137 release already exists; validate, do not overwrite.'
+          else
+            gh release create v3.137 "$dir/Party-Games-v3.137.apk" "$dir/v152-to-v153.patch" --repo "$GITHUB_REPOSITORY" --target main --title 'Party Games 3.137' --notes 'Rebuilt both games to match the illustrated reference: glossy settings, category art, portrait voting and room layouts, private handoff and reconnect UI. Saved profile and home preserved.' --draft
+          fi
+          mkdir -p "$RUNNER_TEMP/upload-check"
+          gh release download v3.137 --repo "$GITHUB_REPOSITORY" --dir "$RUNNER_TEMP/upload-check" --pattern 'Party-Games-v3.137.apk' --pattern 'v152-to-v153.patch'
+          cmp "$dir/Party-Games-v3.137.apk" "$RUNNER_TEMP/upload-check/Party-Games-v3.137.apk"
+          cmp "$dir/v152-to-v153.patch" "$RUNNER_TEMP/upload-check/v152-to-v153.patch"
+          gh release edit v3.137 --repo "$GITHUB_REPOSITORY" --draft=false
+      - name: Publish raw patch while leaving v152 manifest unchanged
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "Party Games release"
+          git config user.email "party-games-build@users.noreply.github.com"
+          git fetch origin main
+          git worktree add --detach "$RUNNER_TEMP/public-main" origin/main
+          cd "$RUNNER_TEMP/public-main"
+          python3 -c 'import json; assert json.load(open("version.json"))["latestCode"]==152'
+          mkdir -p patches
+          if [ -e patches/v152-to-v153.patch ]; then
+            cmp patches/v152-to-v153.patch "$RUNNER_TEMP/trk-release/v152-to-v153.patch"
+          else
+            cp "$RUNNER_TEMP/trk-release/v152-to-v153.patch" patches/
+            git add patches/v152-to-v153.patch
+            git commit -m 'Add verified v152 to v153 update patch'
+            git push origin HEAD:refs/heads/main
+          fi
+      - name: Independently verify all public download links and hashes
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - "$RUNNER_TEMP/trk-release/version.json" <<'PY'
+          import hashlib,json,sys,time,urllib.request
+          m=json.load(open(sys.argv[1]))
+          for field,h,size,magic in [('patchUrl','patchSha256','patchSize',b'BSDIFF40'),('patchMirrorUrl','patchSha256','patchSize',b'BSDIFF40'),('fullApkUrl','apkSha256','apkSize',b'PK\x03\x04')]:
+              for attempt in range(12):
+                  try:
+                      # Anonymous request: no GitHub token or auth header.
+                      req=urllib.request.Request(m[field],headers={'User-Agent':'Party-Games-release-verifier','Cache-Control':'no-cache'})
+                      with urllib.request.urlopen(req,timeout=90) as r:
+                          assert r.status==200; data=r.read(m[size]+1)
+                      assert data.startswith(magic) and len(data)==m[size] and hashlib.sha256(data).hexdigest()==m[h]
+                      print(field,'200',len(data),m[h],flush=True)
+                      break
+                  except Exception as e:
+                      if attempt==11: raise
+                      print(field,'retry',type(e).__name__,flush=True);time.sleep(10)
+          PY
+      - name: Publish update metadata last
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/public-main"
+          test "$(git rev-parse HEAD)" = "$(git ls-remote origin refs/heads/main | cut -f1)"
+          cmp patches/v152-to-v153.patch "$RUNNER_TEMP/trk-release/v152-to-v153.patch"
+          python3 -c 'import json; assert json.load(open("version.json"))["latestCode"]==152'
+          cp "$RUNNER_TEMP/trk-release/version.json" version.json
+          git add version.json
+          git commit -m 'Announce Party Games 3.137 after all download checks'
+          git push origin HEAD:refs/heads/main
+      - name: Verify live manifest anonymously
+        shell: bash
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 18); do
+            if curl --fail --silent --show-error --location -H 'Cache-Control: no-cache' https://raw.githubusercontent.com/shinra420070186-crypto/party-games-updates/main/version.json -o "$RUNNER_TEMP/manifest-live.json" && cmp "$RUNNER_TEMP/manifest-live.json" "$RUNNER_TEMP/trk-release/version.json"; then
+              echo 'LIVE: exact verified version.json and all three verified assets.'; exit 0
+            fi
+            sleep 10
+          done
+          exit 1
+
