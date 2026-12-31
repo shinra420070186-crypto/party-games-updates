@@ -1,0 +1,14 @@
+{
+  "latestCode": 152,
+  "latestName": "3.136",
+  "baseCode": 151,
+  "patchUrl": "https://raw.githubusercontent.com/shinra420070186-crypto/party-games-updates/main/patches/v151-to-v152.patch",
+  "patchMirrorUrl": "https://github.com/shinra420070186-crypto/party-games-updates/releases/download/v3.136/v151-to-v152.patch",
+  "patchSize": 2649115,
+  "patchSha256": "5fadeb6257e27dffdbe8aefae29d8188ec1ddd05183cede2f8f824082bff1cca",
+  "apkUrl": "https://github.com/shinra420070186-crypto/party-games-updates/releases/download/v3.136/Party-Games-v3.136.apk",
+  "fullApkUrl": "https://github.com/shinra420070186-crypto/party-games-updates/releases/download/v3.136/Party-Games-v3.136.apk",
+  "apkSize": 46824109,
+  "apkSha256": "79f3536ec8f9bab02ada811dbed97464302bd34bb68bc9f55647dfafeb1ad3da",
+  "notes": "New look for Imposter and Mafia: anime scenery, silver actions, 2D/3D character portraits and secret role cards, improved room code entry. Original home and saved profiles preserved."
+}
